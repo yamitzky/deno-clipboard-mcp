@@ -64,18 +64,32 @@ jobs:
       - name: Build for macOS (x86_64)
         run: deno compile --allow-all --output clipboard-mcp-macos-x86_64 --target x86_64-apple-darwin main.ts
 
+      - name: Package macOS (x86_64) binary
+        run: |
+          mkdir -p macos-x86_64
+          cp clipboard-mcp-macos-x86_64 macos-x86_64/
+          cp README.md macos-x86_64/
+          zip -r clipboard-mcp-macos-x86_64.zip macos-x86_64
+
       - name: Upload macOS (x86_64) artifact
         uses: actions/upload-release-asset@v1
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./clipboard-mcp-macos-x86_64
-          asset_name: clipboard-mcp-macos-x86_64
-          asset_content_type: application/octet-stream
+          asset_path: ./clipboard-mcp-macos-x86_64.zip
+          asset_name: clipboard-mcp-macos-x86_64.zip
+          asset_content_type: application/zip
 
       - name: Build for macOS (ARM64)
         run: deno compile --allow-all --output clipboard-mcp-macos-aarch64 --target aarch64-apple-darwin main.ts
+
+      - name: Package macOS (ARM64) binary
+        run: |
+          mkdir -p macos-aarch64
+          cp clipboard-mcp-macos-aarch64 macos-aarch64/
+          cp README.md macos-aarch64/
+          zip -r clipboard-mcp-macos-aarch64.zip macos-aarch64
 
       - name: Upload macOS (ARM64) artifact
         uses: actions/upload-release-asset@v1
@@ -83,9 +97,9 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           upload_url: ${{ steps.create_release.outputs.upload_url }}
-          asset_path: ./clipboard-mcp-macos-aarch64
-          asset_name: clipboard-mcp-macos-aarch64
-          asset_content_type: application/octet-stream
+          asset_path: ./clipboard-mcp-macos-aarch64.zip
+          asset_name: clipboard-mcp-macos-aarch64.zip
+          asset_content_type: application/zip
 
       - name: Build for Windows
         run: deno compile --allow-all --output clipboard-mcp-windows.exe --target x86_64-pc-windows-msvc main.ts
